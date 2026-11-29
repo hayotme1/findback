@@ -3,6 +3,13 @@
 Universitet hududida **yo'qolgan va topilgan buyumlar** platformasi (Lost & Found).
 Sayt o'zbek va ingliz tillarida ishlaydi.
 
+## Loyiha hujjatlari
+
+- [Loyiha hujjatlari](docs/LOYIHA.md): maqsad, backlog, WBS, Sprint 1 rejasi, namoyish va retrospektiva ([Word](docs/FindBack-loyiha-hujjatlari.docx))
+- Backlog: [GitHub Issues](https://github.com/hayotme1/findback/issues?q=is%3Aissue), sprintlar: [Milestones](https://github.com/hayotme1/findback/milestones?state=all)
+
+**Jamoa:** frontend dasturchi va Ganiyeva Malika (backend).
+
 ## Imkoniyatlar
 
 - Ro'yxatdan o'tish va tizimga kirish (parollar bcrypt bilan shifrlanadi, JWT token)
