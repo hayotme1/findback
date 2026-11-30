@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindBack doskasi</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #fff; --text: #1a1f2e; --muted: #6b7385; --border: #e1e5ee;
+    --todo: #64748b; --prog: #d97706; --done: #16a34a; --fe: #1d76db; --be: #0e8a16; --bug: #d73a4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1320; --surface: #171c2b; --text: #e7eaf2; --muted: #98a0b3; --border: #2a3145; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 20px 16px 8px; max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  header p { margin: 0; color: var(--muted); font-size: .92rem; }
+  header a { color: var(--fe); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; max-width: 1200px; margin: 0 auto; }
+  .tab { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 7px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600; }
+  .tab.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 4px 16px 32px; max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 760px) { .board { grid-template-columns: 1fr; } }
+  .col { background: color-mix(in srgb, var(--border) 45%, var(--bg)); border-radius: 12px; padding: 10px; min-height: 120px; }
+  .col h2 { display: flex; align-items: center; gap: 8px; font-size: .95rem; margin: 4px 4px 10px; }
+  .col h2 .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .col h2 small { margin-left: auto; color: var(--muted); font-weight: 600; }
+  .card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; color: inherit; text-decoration: none; }
+  .card:hover { border-color: var(--fe); }
+  .card .num { color: var(--muted); font-size: .8rem; }
+  .card .title { margin: 2px 0 8px; font-weight: 600; font-size: .92rem; line-height: 1.35; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .sp { margin-left: auto; font-size: .75rem; font-weight: 700; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+  .empty { color: var(--muted); font-size: .85rem; text-align: center; padding: 16px 0; }
+  .note { max-width: 1200px; margin: 0 auto; padding: 0 16px 24px; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FindBack — Kanban doska</h1>
+  <p>Ma'lumot <a href="https://github.com/hayotme1/findback/issues?q=is%3Aissue">GitHub vazifalaridan</a> avtomatik olinadi. Kartani bossangiz, vazifa ochiladi.</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<main class="board" id="board"></main>
+<p class="note" id="note"></p>
+<script>
+  const REPO = 'hayotme1/findback';
+  const COLS = [
+    { key: 'todo', title: 'Rejada', color: 'var(--todo)' },
+    { key: 'prog', title: 'Jarayonda', color: 'var(--prog)' },
+    { key: 'done', title: 'Bajarildi', color: 'var(--done)' },
+  ];
+  const TAG_COLORS = { frontend: 'var(--fe)', backend: 'var(--be)', bug: 'var(--bug)' };
+  let issues = [];
+  let sprint = null;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const statusOf = (i) => (i.state === 'closed' ? 'done' : i.labels.includes('jarayonda') ? 'prog' : 'todo');
+
+  async function load() {
+    const note = document.getElementById('note');
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=100`);
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      issues = data.filter((i) => !i.pull_request).map((i) => {
+        const m = /\| (\d+) SP \|/.exec(i.body || '');
+        return { number: i.number, title: i.title, state: i.state, labels: i.labels.map((l) => l.name),
+          milestone: i.milestone && i.milestone.title, sp: m ? Number(m[1]) : null, html_url: i.html_url };
+      }).sort((a, b) => a.number - b.number);
+      note.textContent = 'Jonli ma\'lumot: ' + new Date().toLocaleString();
+    } catch {
+      issues = await (await fetch('issues.json')).json();
+      note.textContent = 'GitHub API vaqtincha javob bermadi — saqlangan nusxa ko\'rsatilmoqda.';
+    }
+    const sprints = [...new Set(issues.map((i) => i.milestone).filter(Boolean))].sort().reverse();
+    sprint = sprints[0] || null;
+    const tabs = document.getElementById('tabs');
+    tabs.innerHTML = [...sprints, 'Hammasi'].map((s) => `<button class="tab" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+    tabs.addEventListener('click', (e) => {
+      const b = e.target.closest('.tab');
+      if (!b) return;
+      sprint = b.dataset.s === 'Hammasi' ? null : b.dataset.s;
+      render();
+    });
+    render();
+  }
+
+  function render() {
+    document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', (b.dataset.s === 'Hammasi' && !sprint) || b.dataset.s === sprint));
+    const list = issues.filter((i) => !sprint || i.milestone === sprint);
+    document.getElementById('board').innerHTML = COLS.map((c) => {
+      const items = list.filter((i) => statusOf(i) === c.key);
+      const sp = items.reduce((a, i) => a + (i.sp || 0), 0);
+      return `<section class="col">
+        <h2><span class="dot" style="background:${c.color}"></span>${c.title} <small>${items.length} · ${sp} SP</small></h2>
+        ${items.length ? items.map((i) => `
+          <a class="card" href="${esc(i.html_url)}" target="_blank" rel="noopener">
+            <div class="num">#${i.number}</div>
+            <div class="title">${esc(i.title)}</div>
+            <div class="tags">
+              ${i.labels.filter((l) => TAG_COLORS[l]).map((l) => `<span class="tag" style="background:${TAG_COLORS[l]}">${esc(l)}</span>`).join('')}
+              ${i.sp ? `<span class="sp">${i.sp} SP</span>` : ''}
+            </div>
+          </a>`).join('') : '<div class="empty">Bo\'sh</div>'}
+      </section>`;
+    }).join('');
+  }
+
+  load();
+</script>
+</body>
+</html>

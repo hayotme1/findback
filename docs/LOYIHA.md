@@ -30,7 +30,7 @@ tomonlar esa sayt ichidagi chat orqali bog’lanadi.
 | **Nima**                    | **Havola / qiymat**                                                                                                           |
 |-----------------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | **Repozitoriy**             | [<u>https://github.com/hayotme1/findback</u>](https://github.com/hayotme1/findback)                                           |
-| **Doska (Kanban)**          | [<u>https://github.com/users/hayotme1/projects/1</u>](https://github.com/users/hayotme1/projects/1)                           |
+| **Doska (Kanban)**          | [<u>https://github.com/hayotme1/findback/blob/main/docs/DOSKA.md</u>](https://github.com/hayotme1/findback/blob/main/docs/DOSKA.md)                           |
 | **Backlog (GitHub Issues)** | [<u>https://github.com/hayotme1/findback/issues?q=is%3Aissue</u>](https://github.com/hayotme1/findback/issues?q=is%3Aissue)   |
 | **Sprintlar (Milestones)**  | [<u>https://github.com/hayotme1/findback/milestones?state=all</u>](https://github.com/hayotme1/findback/milestones?state=all) |
 | **Texnologiyalar**          | HTML, CSS, JavaScript; Node.js + Express; SQLite; Git va GitHub                                                               |

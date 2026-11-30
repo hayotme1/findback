@@ -1,0 +1,255 @@
+[
+ {
+  "number": 1,
+  "title": "US-01: Ro'yxatdan o'tish va tizimga kirish",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 5,
+  "html_url": "https://github.com/hayotme1/findback/issues/1"
+ },
+ {
+  "number": 2,
+  "title": "US-02: Yo'qolgan / topilgan buyum e'lonini joylash",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 8,
+  "html_url": "https://github.com/hayotme1/findback/issues/2"
+ },
+ {
+  "number": 3,
+  "title": "US-03: E'lonlar ro'yxati, qidiruv va filtrlar",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 5,
+  "html_url": "https://github.com/hayotme1/findback/issues/3"
+ },
+ {
+  "number": 4,
+  "title": "US-04: E'lon sahifasi va aloqa ma'lumotlari",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 3,
+  "html_url": "https://github.com/hayotme1/findback/issues/4"
+ },
+ {
+  "number": 5,
+  "title": "US-05: O'z e'lonini boshqarish",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 3,
+  "html_url": "https://github.com/hayotme1/findback/issues/5"
+ },
+ {
+  "number": 6,
+  "title": "US-06: Shaxsiy kabinet",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 2,
+  "html_url": "https://github.com/hayotme1/findback/issues/6"
+ },
+ {
+  "number": 7,
+  "title": "US-07: Ikki til: o'zbek va ingliz",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 3,
+  "html_url": "https://github.com/hayotme1/findback/issues/7"
+ },
+ {
+  "number": 8,
+  "title": "US-08: Telefon uchun moslashuvchan dizayn",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 2,
+  "html_url": "https://github.com/hayotme1/findback/issues/8"
+ },
+ {
+  "number": 9,
+  "title": "US-09: Sayt ichida xabar yozish (chat)",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 8,
+  "html_url": "https://github.com/hayotme1/findback/issues/9"
+ },
+ {
+  "number": 10,
+  "title": "US-10: O'xshash e'lonlarni avtomatik ko'rsatish",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 5,
+  "html_url": "https://github.com/hayotme1/findback/issues/10"
+ },
+ {
+  "number": 11,
+  "title": "US-11: Admin panel",
+  "state": "closed",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": 5,
+  "html_url": "https://github.com/hayotme1/findback/issues/11"
+ },
+ {
+  "number": 12,
+  "title": "US-12: Saytni internetga joylash",
+  "state": "open",
+  "labels": [
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 2 (1–14 dekabr)",
+  "sp": 5,
+  "html_url": "https://github.com/hayotme1/findback/issues/12"
+ },
+ {
+  "number": 13,
+  "title": "US-13: Universitet emaili bilan tasdiqlash",
+  "state": "open",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 2 (1–14 dekabr)",
+  "sp": 3,
+  "html_url": "https://github.com/hayotme1/findback/issues/13"
+ },
+ {
+  "number": 14,
+  "title": "US-14: Parolni tiklash",
+  "state": "open",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 2 (1–14 dekabr)",
+  "sp": 3,
+  "html_url": "https://github.com/hayotme1/findback/issues/14"
+ },
+ {
+  "number": 15,
+  "title": "US-15: Yangi xabar haqida bildirishnoma",
+  "state": "open",
+  "labels": [
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 2 (1–14 dekabr)",
+  "sp": 5,
+  "html_url": "https://github.com/hayotme1/findback/issues/15"
+ },
+ {
+  "number": 16,
+  "title": "US-16: E'lon ustidan shikoyat qilish",
+  "state": "open",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 2 (1–14 dekabr)",
+  "sp": 3,
+  "html_url": "https://github.com/hayotme1/findback/issues/16"
+ },
+ {
+  "number": 17,
+  "title": "US-17: Eski e'lonlarni avtomatik arxivlash",
+  "state": "open",
+  "labels": [
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 2 (1–14 dekabr)",
+  "sp": 2,
+  "html_url": "https://github.com/hayotme1/findback/issues/17"
+ },
+ {
+  "number": 18,
+  "title": "US-18: Avtomatik testlar va CI",
+  "state": "open",
+  "labels": [
+   "frontend",
+   "backend",
+   "user-story"
+  ],
+  "milestone": "Sprint 2 (1–14 dekabr)",
+  "sp": 5,
+  "html_url": "https://github.com/hayotme1/findback/issues/18"
+ },
+ {
+  "number": 19,
+  "title": "T-01: Windows + Node 24 da npm install xatosi",
+  "state": "closed",
+  "labels": [
+   "bug",
+   "backend",
+   "texnik"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": null,
+  "html_url": "https://github.com/hayotme1/findback/issues/19"
+ },
+ {
+  "number": 20,
+  "title": "T-02: JWT maxfiy kaliti kodda ochiq turgan edi",
+  "state": "closed",
+  "labels": [
+   "bug",
+   "backend",
+   "texnik"
+  ],
+  "milestone": "Sprint 1 (26–29 noyabr)",
+  "sp": null,
+  "html_url": "https://github.com/hayotme1/findback/issues/20"
+ }
+]

@@ -6,6 +6,7 @@ Sayt o'zbek va ingliz tillarida ishlaydi.
 ## Loyiha hujjatlari
 
 - [Loyiha hujjatlari](docs/LOYIHA.md): maqsad, backlog, WBS, Sprint 1 rejasi, namoyish va retrospektiva ([Word](docs/FindBack-loyiha-hujjatlari.docx))
+- [Kanban doska](docs/DOSKA.md)
 - Backlog: [GitHub Issues](https://github.com/hayotme1/findback/issues?q=is%3Aissue), sprintlar: [Milestones](https://github.com/hayotme1/findback/milestones?state=all)
 
 **Jamoa:** frontend dasturchi va Ganiyeva Malika (backend).
