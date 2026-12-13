@@ -1,12 +1,12 @@
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
-const { MAX_IMAGE_SIZE } = require('../config');
+const { MAX_IMAGE_SIZE, UPLOAD_DIR } = require('../config');
 
 const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' };
 
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, '..', 'uploads'),
+  destination: UPLOAD_DIR,
   filename: (req, file, cb) => {
     cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ALLOWED[file.mimetype]}`);
   },

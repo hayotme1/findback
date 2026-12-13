@@ -1,6 +1,6 @@
 const path = require('path');
 const express = require('express');
-const { PORT, CATEGORIES, ADMIN_EMAIL } = require('./config');
+const { PORT, CATEGORIES, ADMIN_EMAIL, UPLOAD_DIR } = require('./config');
 const db = require('./db');
 
 // ADMIN_EMAIL berilgan bo'lsa, o'sha foydalanuvchini admin qilamiz
@@ -8,14 +8,16 @@ if (ADMIN_EMAIL) db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").r
 
 const app = express();
 
+app.set('trust proxy', 1); // hosting proksi orqasida ishlaganda
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Statik fayllar: frontend va yuklangan rasmlar
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(UPLOAD_DIR));
 
 // API
+app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.get('/api/categories', (req, res) => res.json({ categories: CATEGORIES }));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/items', require('./routes/items'));

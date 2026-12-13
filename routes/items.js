@@ -2,12 +2,11 @@ const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const db = require('../db');
-const { CATEGORIES } = require('../config');
+const { CATEGORIES, UPLOAD_DIR } = require('../config');
 const { requireAuth } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 
 const router = express.Router();
-const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
 const PAGE_SIZE = 12;
 
 function removeImage(filename) {

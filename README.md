@@ -47,6 +47,17 @@ Brauzerda oching: http://localhost:3000
 
 Kod o'zgarganda server avtomatik qayta ishga tushishi uchun: `npm run dev`.
 
+### Internetga joylash (Railway)
+
+1. [railway.com](https://railway.com) ga GitHub akkaunti bilan kiring.
+2. **New Project → Deploy from GitHub repo → findback** ni tanlang.
+3. Servis ichida **Settings → Networking → Generate Domain** — sayt manzili paydo bo'ladi.
+4. Baza va rasmlar o'chib ketmasligi uchun: servis ustida o'ng tugma (yoki **Ctrl/Cmd + K**) → **Add Volume**, mount path: `/data`.
+   Volume ulanganda ilova barcha ma'lumotni avtomatik o'sha diskka saqlaydi (`RAILWAY_VOLUME_MOUNT_PATH`).
+5. **Variables** bo'limida `ADMIN_EMAIL` = sizning emailingiz — shu email bilan ro'yxatdan o'tgan foydalanuvchi admin bo'ladi.
+
+Boshqa hostinglarda doimiy diskni ulang va `DATA_DIR` o'zgaruvchisiga uning yo'lini bering.
+
 ### Admin qilish
 
 Avval saytda oddiy ro'yxatdan o'ting, keyin terminalda:
@@ -62,9 +73,10 @@ Saytdan chiqib, qayta kiring — menyuda **Admin** bo'limi paydo bo'ladi.
 | O'zgaruvchi | Vazifasi | Standart qiymat |
 |---|---|---|
 | `PORT` | Server porti | `3000` |
-| `JWT_SECRET` | Tokenlar uchun maxfiy kalit | avtomatik yaratiladi (`data/jwt-secret`) |
+| `JWT_SECRET` | Tokenlar uchun maxfiy kalit | avtomatik yaratiladi (`DATA_DIR/jwt-secret`) |
 | `ADMIN_EMAIL` | Shu email egasi avtomatik admin bo'ladi | — |
-| `DB_PATH` | Ma'lumotlar bazasi fayli | `data/findback.db` |
+| `DATA_DIR` | Baza, rasmlar va maxfiy kalit saqlanadigan papka (doimiy disk) | `data/` va `uploads/` |
+| `DB_PATH` | Ma'lumotlar bazasi fayli (alohida bermoqchi bo'lsangiz) | `DATA_DIR/findback.db` |
 
 ## Loyiha tuzilmasi
 

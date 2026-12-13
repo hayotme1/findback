@@ -2,7 +2,9 @@ const path = require('path');
 // Node.js'ga o'rnatilgan SQLite (Node 22.13+), alohida o'rnatish yoki kompilyatsiya talab qilmaydi
 const { DatabaseSync } = require('node:sqlite');
 
-const dbPath = process.env.DB_PATH || path.join(__dirname, 'data', 'findback.db');
+const { DATA_DIR } = require('./config');
+
+const dbPath = process.env.DB_PATH || path.join(DATA_DIR, 'findback.db');
 const db = new DatabaseSync(dbPath);
 
 db.exec('PRAGMA journal_mode = WAL');

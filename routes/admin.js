@@ -7,7 +7,7 @@ const { requireAuth, requireAdmin } = require('../middleware/auth');
 const router = express.Router();
 router.use(requireAuth, requireAdmin);
 
-const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
+const { UPLOAD_DIR } = require('../config');
 function removeImage(filename) {
   if (filename) fs.unlink(path.join(UPLOAD_DIR, path.basename(filename)), () => {});
 }
