@@ -2,14 +2,15 @@
 
 Doska GitHub vazifalaridan (issues) tuzilgan. Har bir karta vazifaga havola: ustiga bossangiz, hikoya, qabul qilish mezonlari va baholash ochiladi.
 
+🌐 Sayt: https://findback-production-3bbff8dd.up.railway.app
+
 Barcha vazifalar: [Issues](https://github.com/hayotme1/findback/issues?q=is%3Aissue) · Sprintlar: [Milestones](https://github.com/hayotme1/findback/milestones?state=all)
 
 ## Sprint 2 (1–14 dekabr)
 
-| 📋 Rejada (7 · 26 SP) | 🔧 Jarayonda (0 · 0 SP) | ✅ Bajarildi (0 · 0 SP) |
+| 📋 Rejada (6 · 21 SP) | 🔧 Jarayonda (0 · 0 SP) | ✅ Bajarildi (1 · 5 SP) |
 |---|---|---|
-| [#12](https://github.com/hayotme1/findback/issues/12) US-12: Saytni internetga joylash<br>`backend` · **5 SP** |  |  |
-| [#13](https://github.com/hayotme1/findback/issues/13) US-13: Universitet emaili bilan tasdiqlash<br>`frontend` `backend` · **3 SP** |  |  |
+| [#13](https://github.com/hayotme1/findback/issues/13) US-13: Universitet emaili bilan tasdiqlash<br>`frontend` `backend` · **3 SP** |  | [#12](https://github.com/hayotme1/findback/issues/12) US-12: Saytni internetga joylash<br>`backend` · **5 SP** |
 | [#14](https://github.com/hayotme1/findback/issues/14) US-14: Parolni tiklash<br>`frontend` `backend` · **3 SP** |  |  |
 | [#15](https://github.com/hayotme1/findback/issues/15) US-15: Yangi xabar haqida bildirishnoma<br>`backend` · **5 SP** |  |  |
 | [#16](https://github.com/hayotme1/findback/issues/16) US-16: E'lon ustidan shikoyat qilish<br>`frontend` `backend` · **3 SP** |  |  |

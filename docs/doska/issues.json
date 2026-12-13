@@ -141,7 +141,7 @@
  {
   "number": 12,
   "title": "US-12: Saytni internetga joylash",
-  "state": "open",
+  "state": "closed",
   "labels": [
    "backend",
    "user-story"

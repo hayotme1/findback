@@ -4,6 +4,8 @@
 
 **Jamoa:** frontend dasturchi va Ganiyeva Malika (backend) · **Qabul qildi:** Turg'unov Sh. Sh.
 
+🌐 Sayt: https://findback-production-3bbff8dd.up.railway.app
+
 Word versiyasi: [FindBack-loyiha-hujjatlari.docx](FindBack-loyiha-hujjatlari.docx)
 
 ## 1. Loyiha haqida umumiy ma’lumot

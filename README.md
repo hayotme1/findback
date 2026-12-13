@@ -3,6 +3,8 @@
 Universitet hududida **yo'qolgan va topilgan buyumlar** platformasi (Lost & Found).
 Sayt o'zbek va ingliz tillarida ishlaydi.
 
+🌐 **Sayt:** https://findback-production-3bbff8dd.up.railway.app
+
 ## Loyiha hujjatlari
 
 - [Loyiha hujjatlari](docs/LOYIHA.md): maqsad, backlog, WBS, Sprint 1 rejasi, namoyish va retrospektiva ([Word](docs/FindBack-loyiha-hujjatlari.docx))
