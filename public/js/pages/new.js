@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         method: editId ? 'PUT' : 'POST',
         form: data,
       });
+      flash(t('toast.saved'));
       location.href = `/item.html?id=${item.id}`;
     } catch (err) {
       if (err.status === 401) return requireLogin();

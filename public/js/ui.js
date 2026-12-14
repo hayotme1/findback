@@ -56,7 +56,7 @@ function renderHeader() {
 
   header.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
   const logout = header.querySelector('#logoutBtn');
-  if (logout) logout.addEventListener('click', () => { Auth.clear(); location.href = '/'; });
+  if (logout) logout.addEventListener('click', () => { Auth.clear(); flash(t('toast.loggedOut')); location.href = '/'; });
   const toggle = header.querySelector('.menu-toggle');
   toggle.addEventListener('click', () => {
     const open = header.classList.toggle('open');
@@ -95,12 +95,12 @@ function renderFooter() {
   document.body.append(footer);
 }
 
-function itemCard(item) {
+function itemCard(item, i = 0) {
   const img = item.image
     ? `<img src="/uploads/${encodeURIComponent(item.image)}" alt="" loading="lazy">`
     : `<div class="no-image">${ICONS.image}</div>`;
   return `
-    <a class="card" href="/item.html?id=${item.id}">
+    <a class="card" href="/item.html?id=${item.id}" style="--i:${Math.min(i, 12)}">
       <div class="card-media">
         ${img}
         <span class="badge badge-${item.type}">${escapeHtml(t(`type.${item.type}`))}</span>
@@ -130,10 +130,104 @@ function requireLogin() {
   return true;
 }
 
+// ===== Bildirishnomalar (toast) =====
+function showToast(message, kind = 'success') {
+  let box = document.getElementById('toasts');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'toasts';
+    box.className = 'toasts';
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-live', 'polite');
+    document.body.append(box);
+  }
+  const el = document.createElement('div');
+  el.className = `toast toast-${kind}`;
+  el.innerHTML = `<span class="toast-icon">${kind === 'error' ? '!' : '✓'}</span><span></span>`;
+  el.lastChild.textContent = message;
+  box.append(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+    setTimeout(() => el.remove(), 600); // animatsiya o'chirilgan bo'lsa ham
+  }, 3200);
+}
+
+// Keyingi sahifada ko'rsatiladigan xabar (masalan, saqlab bo'lgach yo'naltirilganda)
+function flash(message, kind = 'success') {
+  try { sessionStorage.setItem('flash', JSON.stringify({ message, kind })); } catch { /* ignore */ }
+}
+function showFlash() {
+  try {
+    const raw = sessionStorage.getItem('flash');
+    if (!raw) return;
+    sessionStorage.removeItem('flash');
+    const { message, kind } = JSON.parse(raw);
+    showToast(message, kind);
+  } catch { /* ignore */ }
+}
+
+// ===== Tasdiqlash oynasi (brauzerning confirm() o'rniga) =====
+function confirmDialog(message, { confirmText = t('confirm.delete'), danger = true } = {}) {
+  return new Promise((resolve) => {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `
+      <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalMsg">
+        <p id="modalMsg"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-r="0">${escapeHtml(t('confirm.cancel'))}</button>
+          <button type="button" class="btn ${danger ? 'btn-danger-solid' : ''}" data-r="1">${escapeHtml(confirmText)}</button>
+        </div>
+      </div>`;
+    overlay.querySelector('#modalMsg').textContent = message;
+    const previous = document.activeElement;
+    const close = (result) => {
+      document.removeEventListener('keydown', onKey);
+      overlay.classList.add('out');
+      setTimeout(() => overlay.remove(), 180);
+      if (previous && previous.focus) previous.focus();
+      resolve(result);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') close(false);
+      if (e.key === 'Tab') { // fokus oyna ichida qolsin
+        const btns = overlay.querySelectorAll('button');
+        const first = btns[0], last = btns[btns.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) close(false);
+      const b = e.target.closest('[data-r]');
+      if (b) close(b.dataset.r === '1');
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.append(overlay);
+    overlay.querySelector('[data-r="1"]').focus();
+  });
+}
+
+// ===== Raqamlarni sanab chiqish animatsiyasi =====
+function countUp(el, target) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || target <= 0) { el.textContent = target; return; }
+  const start = performance.now();
+  const dur = 700;
+  const step = (now) => {
+    const p = Math.min(1, (now - start) / dur);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderHeader();
   renderFooter();
   applyTranslations();
+  showFlash();
 });
 
 const CATEGORIES = ['electronics', 'documents', 'keys', 'bags', 'clothing', 'accessories', 'books', 'other'];

@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const { token, user } = await api('/auth/login', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
       Auth.save(token, user);
+      flash(t('toast.welcome', { name: user.full_name.split(' ')[0] }));
       const next = qs('next');
       location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
     } catch (err) {

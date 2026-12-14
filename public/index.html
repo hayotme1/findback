@@ -30,22 +30,27 @@
     </section>
 
     <section class="container">
-      <form id="filters" class="filters">
-        <input type="search" name="q" data-i18n-placeholder="filter.search" aria-label="Search">
-        <select name="type" aria-label="Type">
-          <option value="" data-i18n="filter.allTypes"></option>
-          <option value="lost" data-i18n="type.lost"></option>
-          <option value="found" data-i18n="type.found"></option>
-        </select>
-        <select name="category" id="categorySelect" aria-label="Category">
-          <option value="" data-i18n="filter.allCategories"></option>
-        </select>
-        <select name="status" aria-label="Status">
-          <option value="active" data-i18n="filter.active"></option>
-          <option value="resolved" data-i18n="filter.resolved"></option>
-        </select>
-        <button type="submit" class="btn" data-i18n="filter.submit"></button>
+      <form id="filters" class="filters" role="search">
+        <div class="filters-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" data-i18n-placeholder="filter.search" aria-label="Search" autocomplete="off">
+          </div>
+          <div class="segmented" role="group" aria-label="Type" id="typeToggle">
+            <button type="button" data-type="" data-i18n="filter.all"></button>
+            <button type="button" data-type="lost" data-i18n="type.lost"></button>
+            <button type="button" data-type="found" data-i18n="type.found"></button>
+          </div>
+          <select name="status" aria-label="Status">
+            <option value="active" data-i18n="filter.active"></option>
+            <option value="resolved" data-i18n="filter.resolved"></option>
+          </select>
+          <input type="hidden" name="type">
+          <input type="hidden" name="category">
+        </div>
+        <div class="chips" id="categoryChips" role="group" aria-label="Category"></div>
       </form>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
 
       <div id="grid" class="grid"></div>
       <p id="empty" class="empty" data-i18n="list.empty" hidden></p>

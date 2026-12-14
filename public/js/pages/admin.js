@@ -78,13 +78,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!btn) return;
     try {
       if (btn.dataset.delItem) {
-        if (!confirm(t('admin.confirmDeleteItem'))) return;
+        if (!(await confirmDialog(t('admin.confirmDeleteItem')))) return;
         await api(`/admin/items/${btn.dataset.delItem}`, { method: 'DELETE' });
+        showToast(t('toast.deleted'));
       } else if (btn.dataset.delUser) {
-        if (!confirm(t('admin.confirmDeleteUser'))) return;
+        if (!(await confirmDialog(t('admin.confirmDeleteUser')))) return;
         await api(`/admin/users/${btn.dataset.delUser}`, { method: 'DELETE' });
+        showToast(t('toast.userDeleted'));
       } else if (btn.dataset.role) {
         await api(`/admin/users/${btn.dataset.role}/role`, { method: 'PATCH', body: { role: btn.dataset.next } });
+        showToast(t('toast.roleChanged'));
       } else return;
       loadStats();
       loadTable();

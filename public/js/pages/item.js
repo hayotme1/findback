@@ -67,9 +67,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const adminDelete = document.getElementById('adminDeleteBtn');
   if (adminDelete) adminDelete.addEventListener('click', async () => {
-    if (!confirm(t('admin.confirmDeleteItem'))) return;
+    if (!(await confirmDialog(t('admin.confirmDeleteItem')))) return;
     try {
       await api(`/admin/items/${item.id}`, { method: 'DELETE' });
+      flash(t('toast.deleted'));
       location.href = '/admin.html';
     } catch (err) { showAlert(alertBox, errorText(err)); }
   });
@@ -79,14 +80,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('statusBtn').addEventListener('click', async () => {
     try {
       await api(`/items/${item.id}/status`, { method: 'PATCH', body: { status: item.status === 'active' ? 'resolved' : 'active' } });
+      flash(t(item.status === 'active' ? 'toast.resolved' : 'toast.reactivated'));
       location.reload();
     } catch (err) { showAlert(alertBox, errorText(err)); }
   });
 
   document.getElementById('deleteBtn').addEventListener('click', async () => {
-    if (!confirm(t('item.confirmDelete'))) return;
+    if (!(await confirmDialog(t('item.confirmDelete')))) return;
     try {
       await api(`/items/${item.id}`, { method: 'DELETE' });
+      flash(t('toast.deleted'));
       location.href = '/profile.html';
     } catch (err) { showAlert(alertBox, errorText(err)); }
   });
