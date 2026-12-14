@@ -1,8 +1,3 @@
-const CATEGORY_ICONS = {
-  electronics: '📱', documents: '📄', keys: '🔑', bags: '🎒',
-  clothing: '👕', accessories: '⌚', books: '📚', other: '📦',
-};
-
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('filters');
   const grid = document.getElementById('grid');
@@ -17,8 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const f = form.elements;
 
   // Kategoriya tugmalari (chip)
-  chips.innerHTML = [['', '✨', t('filter.all')], ...CATEGORIES.map((c) => [c, CATEGORY_ICONS[c], t(`cat.${c}`)])]
-    .map(([value, icon, label]) => `<button type="button" class="chip-btn" data-cat="${value}"><span aria-hidden="true">${icon}</span>${escapeHtml(label)}</button>`)
+  chips.innerHTML = [['', t('filter.all')], ...CATEGORIES.map((c) => [c, t(`cat.${c}`)])]
+    .map(([value, label]) => `<button type="button" class="chip-btn" data-cat="${value}">${escapeHtml(label)}</button>`)
     .join('');
 
   // URL'dagi filtrlarni formaga yozamiz (sahifa yangilansa ham saqlanadi)
