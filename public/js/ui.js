@@ -96,17 +96,17 @@ function renderFooter() {
 }
 
 function itemCard(item, i = 0) {
-  const img = item.image
-    ? `<img src="/uploads/${encodeURIComponent(item.image)}" alt="" loading="lazy">`
-    : `<div class="no-image">${ICONS.image}</div>`;
+  const badges = `<span class="badge badge-${item.type}">${escapeHtml(t(`type.${item.type}`))}</span>
+    ${item.status === 'resolved' ? `<span class="badge badge-resolved">${escapeHtml(t('status.resolved'))}</span>` : ''}`;
+  // Rasmi bor e'lon — rasm bilan; rasmsiz e'lon — ixcham kartochka (faqat matn)
+  const media = item.image
+    ? `<div class="card-media"><img src="/uploads/${encodeURIComponent(item.image)}" alt="" loading="lazy">${badges}</div>`
+    : '';
   return `
-    <a class="card" href="/item.html?id=${item.id}" style="--i:${Math.min(i, 12)}">
-      <div class="card-media">
-        ${img}
-        <span class="badge badge-${item.type}">${escapeHtml(t(`type.${item.type}`))}</span>
-        ${item.status === 'resolved' ? `<span class="badge badge-resolved">${escapeHtml(t('status.resolved'))}</span>` : ''}
-      </div>
+    <a class="card ${item.image ? '' : 'card-compact card-' + item.type}" href="/item.html?id=${item.id}" style="--i:${Math.min(i, 12)}">
+      ${media}
       <div class="card-body">
+        ${item.image ? '' : `<div class="card-badges">${badges}</div>`}
         <h3>${escapeHtml(item.title)}</h3>
         <p class="meta">${ICONS.location}<span>${escapeHtml(item.location)}</span></p>
         <p class="meta">${ICONS.calendar}<span>${formatDate(item.event_date)}</span>

@@ -41,9 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     : '';
 
   box.innerHTML = `
-    <div class="detail-media">
-      ${item.image ? `<img src="/uploads/${encodeURIComponent(item.image)}" alt="${escapeHtml(item.title)}">` : `<div class="no-image">${ICONS.image}</div>`}
-    </div>
+    ${item.image ? `<div class="detail-media"><img src="/uploads/${encodeURIComponent(item.image)}" alt="${escapeHtml(item.title)}"></div>` : ''}
     <div class="detail-body">
       <div class="badges">
         <span class="badge badge-${item.type}">${escapeHtml(t(`type.${item.type}`))}</span>
@@ -61,6 +59,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       ${messageBtn}
       ${ownerActions}
     </div>`;
+  box.classList.toggle('no-photo', !item.image);
   box.hidden = false;
 
   loadSimilar(item);
