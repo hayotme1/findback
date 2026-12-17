@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
-    "make-admin": "node --disable-warning=ExperimentalWarning scripts/make-admin.js"
+    "make-admin": "node --disable-warning=ExperimentalWarning scripts/make-admin.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22.13"
